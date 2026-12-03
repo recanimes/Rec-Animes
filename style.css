@@ -1,4 +1,14 @@
-.in-detail .hero,.in-detail .genre-section,.in-detail .content-section,.in-detail #notice{display:none!important}.in-detail .detail-view{display:block!important}
+
+.in-detail .hero,
+.in-detail .genre-section,
+.in-detail .content-section,
+.in-detail #notice {
+    display: none !important;
+}
+
+.in-detail .detail-view {
+    display: block !important;
+}
 
 html, body {
     background-color: #000000 !important;
@@ -7,17 +17,31 @@ html, body {
 
 body {
     color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
 
-/* Organização das capas */
+/* ORGANIZAÇÃO DAS CAPAS */
 .anime-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    gap: 12px !important;
+    width: 100% !important;
+    font-family: 'Inter', sans-serif;
 }
 
-/* Tamanho das imagens */
+/* CADA CAPA */
+.anime-grid > * {
+    display: block !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: none !important;
+}
+
 .anime-grid img {
+    display: block;
     width: 100%;
     aspect-ratio: 2 / 3;
     height: auto;
@@ -26,13 +50,6 @@ body {
 }
 
 /* TIPOGRAFIA REC ANIMES */
-
-body {
-    font-family: 'Inter', sans-serif;
-    color: #ffffff;
-    -webkit-font-smoothing: antialiased;
-}
-
 h1, h2, h3, h4 {
     font-family: 'Outfit', sans-serif;
     font-weight: 700;
@@ -45,10 +62,6 @@ h1, h2, h3, h4 {
     letter-spacing: -0.8px;
 }
 
-.anime-grid {
-    font-family: 'Inter', sans-serif;
-}
-
 .anime-grid h3 {
     font-family: 'Outfit', sans-serif;
     font-weight: 600;
@@ -56,4 +69,102 @@ h1, h2, h3, h4 {
 
 button, input {
     font-family: 'Inter', sans-serif;
+}
+
+/* PAGINAÇÃO REC ANIMES */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 26px 0 18px;
+}
+
+.pagination button {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #292929;
+    border-radius: 8px;
+    background: #101010;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pagination button.active {
+    background: #b8f34a;
+    border-color: #b8f34a;
+    color: #080b09;
+}
+
+.pagination button:not(:disabled):not(.active):hover {
+    border-color: #b8f34a;
+    color: #b8f34a;
+}
+
+.pagination button.active:hover {
+    background: #b8f34a;
+    color: #080b09;
+}
+
+.pagination button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.pagination .page-dots {
+    color: #999999;
+    padding: 0 2px;
+}
+
+.pagination:empty {
+    display: none;
+}
+
+/* AJUSTE PARA TELAS PEQUENAS */
+@media (max-width: 360px) {
+    .anime-grid {
+        gap: 10px !important;
+    }
+
+    .pagination {
+        gap: 5px;
+    }
+
+    .pagination button {
+        min-width: 34px;
+        height: 36px;
+        padding: 0 8px;
+    }
+}
+
+
+/* CORREÇÃO DEFINITIVA DA GRADE DE ANIMES */
+#popular-grid,
+#new-grid,
+#recommendation-grid,
+#search-results,
+#favorites-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    align-items: start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    overflow: visible !important;
+}
+
+#popular-grid > *,
+#new-grid > *,
+#recommendation-grid > *,
+#search-results > *,
+#favorites-grid > * {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    flex: initial !important;
 }
