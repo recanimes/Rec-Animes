@@ -1,91 +1,98 @@
-<!doctype html>  <html lang="pt-BR">  
-<head>  
-  <meta name="google-site-verification" content="TrqX-HLYFIWoDHsTwyvCPkDr-n3nONUN7epJxZZ8g_Q" />  
-  <meta charset="utf-8">  
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">  
-  <meta name="theme-color" content="#080b09">  
-  <meta name="description" content="Descubra animes e encontre links oficiais para assistir. Rec Animes usa dados públicos do AniList.">  
-  <title>Rec Animes — descubra seu próximo anime</title>  
-  <link rel="preconnect" href="https://graphql.anilist.co">  
-  <link rel="preconnect" href="https://s4.anilist.co">  
-  <link rel="stylesheet" href="style.css">  
-  <script src="script.js" defer></script>  
-</head>  
-<body>  
-  <header class="site-header">  
-    <a class="brand" href="#inicio" aria-label="Rec Animes — início">  
-      <span class="brand-mark" aria-hidden="true">R<span>✦</span></span>  
-      <span>Rec <span class="brand-accent">Animes</span></span>  
-    </a>  
-    <nav class="main-nav" aria-label="Navegação principal">  
-      <a href="#populares" data-i18n="navPopular">Populares</a>  
-      <a href="#lancamentos" data-i18n="navNew">Lançamentos</a>  
-      <a href="#recomendacoes" data-i18n="navRecommended">Recomendações</a>  
-      <a href="#favoritos" data-i18n="navFavorites">Favoritos</a>  
-    </nav>  
-    <button class="language-button" id="language-toggle" type="button" aria-label="Mudar idioma">EN</button>  
-  </header>    <main id="inicio">  
-    <section class="hero" aria-labelledby="hero-title">  
-      <div class="hero-content">  
-        <p class="eyebrow"><span class="live-dot"></span><span data-i18n="heroEyebrow">SEU PRÓXIMO UNIVERSO COMEÇA AQUI</span></p>  
-        <h1 id="hero-title" data-i18n="heroTitle">Encontre histórias<br>que <span>ficam com você.</span></h1>  
-        <p class="hero-copy" data-i18n="heroCopy">Explore milhares de animes, descubra sua próxima paixão e encontre onde assistir oficialmente.</p>  
-        <form class="search-form" id="search-form" role="search">  
-          <span class="search-icon" aria-hidden="true">⌕</span>  
-          <input id="search-input" type="search" autocomplete="off" placeholder="Busque por um anime..." aria-label="Buscar animes">  
-          <button type="submit" data-i18n="searchButton">Buscar</button>  
-        </form>  
-        <p class="search-hint" data-i18n="searchHint">Experimente: Frieren, One Piece, Jujutsu Kaisen...</p>  
-      </div>  
-      <div class="hero-art" aria-hidden="true">  
-        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>  
-        <div class="art-core">あ</div><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span><span class="art-spark spark-three">✦</span>  
-        <div class="art-caption"><span>DISCOVER</span><b>NEW WORLDS</b></div>  
-      </div>  
-    </section>  <section class="genre-section" aria-label="Gêneros">  
-  <div class="genre-heading"><span data-i18n="genresTitle">Explore por gênero</span><span class="genre-caption" data-i18n="genresSubtitle">ENCONTRE SEU ESTILO</span></div>  
-  <div class="genre-list" id="genre-list"></div>  
-</section>  
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <link rel="icon" type="image/png" href="./icone.png">
+  <meta name="google-site-verification" content="TrqX-HLYFIWoDHsTwyvCPkDr-n3nONUN7epJxZZ8g_Q" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b09">
+  <meta name="description" content="Descubra animes e encontre links oficiais para assistir. Rec Animes usa dados públicos do AniList.">
+  <title>Rec Animes — descubra seu próximo anime</title>
+  <link rel="preconnect" href="https://graphql.anilist.co">
+  <link rel="preconnect" href="https://s4.anilist.co">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Rec Animes — início">
+      <span class="brand-mark" aria-hidden="true">R<span>✦</span></span>
+      <span>Rec <span class="brand-accent">Animes</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Navegação principal">
+      <a href="#populares" data-i18n="navPopular">Populares</a>
+      <a href="#lancamentos" data-i18n="navNew">Lançamentos</a>
+      <a href="#recomendacoes" data-i18n="navRecommended">Recomendações</a>
+      <a href="#favoritos" data-i18n="navFavorites">Favoritos</a>
+    </nav>
+    <button class="language-button" id="language-toggle" type="button" aria-label="Mudar idioma">EN</button>
+  </header>
 
-<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>  
+  <main id="inicio">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="eyebrow"><span class="live-dot"></span><span data-i18n="heroEyebrow">SEU PRÓXIMO UNIVERSO COMEÇA AQUI</span></p>
+        <h1 id="hero-title" data-i18n="heroTitle">Encontre histórias<br>que <span>ficam com você.</span></h1>
+        <p class="hero-copy" data-i18n="heroCopy">Explore milhares de animes, descubra sua próxima paixão e encontre onde assistir oficialmente.</p>
+        <form class="search-form" id="search-form" role="search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" autocomplete="off" placeholder="Busque por um anime..." aria-label="Buscar animes">
+          <button type="submit" data-i18n="searchButton">Buscar</button>
+        </form>
+        <p class="search-hint" data-i18n="searchHint">Experimente: Frieren, One Piece, Jujutsu Kaisen...</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="art-core">あ</div><span class="art-spark spark-one">✦</span><span class="art-spark spark-two">✧</span><span class="art-spark spark-three">✦</span>
+        <div class="art-caption"><span>DISCOVER</span><b>NEW WORLDS</b></div>
+      </div>
+    </section>
 
-<section class="content-section" id="search-results-section" hidden>  
-  <div class="section-heading"><div><p class="section-kicker" data-i18n="resultsKicker">RESULTADOS</p><h2 id="search-results-title"></h2></div><button class="text-button" id="clear-search" type="button" data-i18n="clear">Limpar</button></div>  
-  <div class="anime-grid" id="search-results"></div>  
-</section>  
+    <section class="genre-section" aria-label="Gêneros">
+      <div class="genre-heading"><span data-i18n="genresTitle">Explore por gênero</span><span class="genre-caption" data-i18n="genresSubtitle">ENCONTRE SEU ESTILO</span></div>
+      <div class="genre-list" id="genre-list"></div>
+    </section>
 
-<section class="content-section" id="populares">  
-  <div class="section-heading"><div><p class="section-kicker" data-i18n="popularKicker">EM ALTA</p><h2 data-i18n="popularTitle">Populares agora</h2></div><span class="heading-note" data-i18n="aniListSource">Dados do AniList</span></div>  
-  <div class="anime-grid" id="popular-grid" aria-live="polite"></div>  
-</section>  
+    <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
 
-<section class="content-section" id="lancamentos">  
-  <div class="section-heading"><div><p class="section-kicker" data-i18n="newKicker">ACABOU DE CHEGAR</p><h2 data-i18n="newTitle">Lançamentos recentes</h2></div><span class="heading-note" data-i18n="seasonSource">Temporada atual</span></div>  
-  <div class="anime-grid" id="new-grid" aria-live="polite"></div>  
-</section>  
+    <section class="content-section" id="search-results-section" hidden>
+      <div class="section-heading"><div><p class="section-kicker" data-i18n="resultsKicker">RESULTADOS</p><h2 id="search-results-title"></h2></div><button class="text-button" id="clear-search" type="button" data-i18n="clear">Limpar</button></div>
+      <div class="anime-grid" id="search-results"></div>
+    </section>
 
-<section class="content-section" id="recomendacoes">  
-  <div class="section-heading"><div><p class="section-kicker" data-i18n="forYouKicker">FEITO PARA VOCÊ</p><h2 data-i18n="recommendedTitle">Recomendações</h2></div><span class="heading-note" data-i18n="recommendationSource">Sugestões da comunidade AniList</span></div>  
-  <div class="anime-grid" id="recommendation-grid" aria-live="polite"></div>  
-  <p class="section-footnote" data-i18n="recommendationHint">As recomendações aparecem com base em títulos relacionados no AniList. Abra um anime para atualizar esta seleção.</p>  
-</section>  
+    <section class="content-section" id="populares">
+      <div class="section-heading"><div><p class="section-kicker" data-i18n="popularKicker">EM ALTA</p><h2 data-i18n="popularTitle">Populares agora</h2></div><span class="heading-note" data-i18n="aniListSource">Dados do AniList</span></div>
+      <div class="anime-grid" id="popular-grid" aria-live="polite"></div>
+    </section>
 
-<section class="content-section favorites-section" id="favoritos">  
-  <div class="section-heading"><div><p class="section-kicker" data-i18n="yourListKicker">SUA COLEÇÃO</p><h2 data-i18n="favoritesTitle">Meus favoritos</h2></div><span class="heading-note" data-i18n="savedLocally">Salvos neste dispositivo</span></div>  
-  <div class="anime-grid" id="favorites-grid"></div>  
-  <p class="empty-favorites" id="empty-favorites" data-i18n="emptyFavorites">Seus favoritos aparecem aqui. Toque no coração de um anime para salvá-lo.</p>  
-</section>  
+    <section class="content-section" id="lancamentos">
+      <div class="section-heading"><div><p class="section-kicker" data-i18n="newKicker">ACABOU DE CHEGAR</p><h2 data-i18n="newTitle">Lançamentos recentes</h2></div><span class="heading-note" data-i18n="seasonSource">Temporada atual</span></div>
+      <div class="anime-grid" id="new-grid" aria-live="polite"></div>
+    </section>
 
-<section class="detail-view" id="anime-detail" hidden aria-live="polite">  
-  <button class="back-button" id="back-button" type="button"><span aria-hidden="true">←</span> <span data-i18n="back">Voltar à descoberta</span></button>  
-  <div id="detail-content"></div>  
-</section>
+    <section class="content-section" id="recomendacoes">
+      <div class="section-heading"><div><p class="section-kicker" data-i18n="forYouKicker">FEITO PARA VOCÊ</p><h2 data-i18n="recommendedTitle">Recomendações</h2></div><span class="heading-note" data-i18n="recommendationSource">Sugestões da comunidade AniList</span></div>
+      <div class="anime-grid" id="recommendation-grid" aria-live="polite"></div>
+      <p class="section-footnote" data-i18n="recommendationHint">As recomendações aparecem com base em títulos relacionados no AniList. Abra um anime para atualizar esta seleção.</p>
+    </section>
 
-  </main>    <footer class="site-footer">  
-    <a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">R<span>✦</span></span><span>Rec <span class="brand-accent">Animes</span></span></a>  
-    <p data-i18n="footerText">Descubra. Explore. Assista legalmente.</p>  
-    <p class="legal-note" data-i18n="legalNote">Dados de anime fornecidos pelo AniList. Links de streaming são informados por fontes oficiais; disponibilidade pode variar por região. Rec Animes não hospeda conteúdo.</p>  
-  </footer>  
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>  
-</body>  
-</html>  
+    <section class="content-section favorites-section" id="favoritos">
+      <div class="section-heading"><div><p class="section-kicker" data-i18n="yourListKicker">SUA COLEÇÃO</p><h2 data-i18n="favoritesTitle">Meus favoritos</h2></div><span class="heading-note" data-i18n="savedLocally">Salvos neste dispositivo</span></div>
+      <div class="anime-grid" id="favorites-grid"></div>
+      <p class="empty-favorites" id="empty-favorites" data-i18n="emptyFavorites">Seus favoritos aparecem aqui. Toque no coração de um anime para salvá-lo.</p>
+    </section>
+
+    <section class="detail-view" id="anime-detail" hidden aria-live="polite">
+      <button class="back-button" id="back-button" type="button"><span aria-hidden="true">←</span> <span data-i18n="back">Voltar à descoberta</span></button>
+      <div id="detail-content"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#inicio"><span class="brand-mark" aria-hidden="true">R<span>✦</span></span><span>Rec <span class="brand-accent">Animes</span></span></a>
+    <p data-i18n="footerText">Descubra. Explore. Assista legalmente.</p>
+    <p class="legal-note" data-i18n="legalNote">Dados de anime fornecidos pelo AniList. Links de streaming são informados por fontes oficiais; disponibilidade pode variar por região. Rec Animes não hospeda conteúdo.</p>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+    </html>
