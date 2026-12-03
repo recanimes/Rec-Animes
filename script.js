@@ -116,7 +116,8 @@
     }
   }
 
-  async function loadHome(page=1){
+
+async function loadHome(page=1){
     page=Math.max(1,Number(page)||1);
     state.homePage=page;
 
@@ -148,22 +149,34 @@
     if(requestId!==state.homeRequestId||!popular)return;
 
     if(popular.items.length){
-      await loadRecommendations(popular.items[0].id,'recommendation-grid',page,requestId)
+      await loadRecommendations(
+        popular.items[0].id,
+        'recommendation-grid',
+        page,
+        requestId
+      );
     }else{
-      renderGrid('recommendation-grid',[],tr('noRecommendations'))
+      renderGrid('recommendation-grid',[],tr('noRecommendations'));
     }
 
     if(requestId!==state.homeRequestId)return;
 
     renderPagination('home-pagination',popular.pageInfo,'home');
 
-    if(page>1){
-      document.getElementById('popular-grid')?.scrollIntoView({
-        behavior:'smooth',
-        block:'start'
-      })
+    const section=document.getElementById('populares');
+
+    if(section){
+      requestAnimationFrame(()=>{
+        if(requestId!==state.homeRequestId)return;
+
+        section.scrollIntoView({
+          behavior:'smooth',
+          block:'start'
+        });
+      });
     }
-  }
+}
+
 
   function date(d){
     if(!d||(!d.year&&!d.month&&!d.day))return tr('unknown');
